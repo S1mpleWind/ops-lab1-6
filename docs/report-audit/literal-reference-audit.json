@@ -1,0 +1,7 @@
+{
+  "report": "LAB1.md",
+  "references": [
+    "scripts/trace.sh"
+  ],
+  "missing": []
+}

@@ -1,0 +1,18 @@
+== 1. 校验和
+enroll-conflict_1.0.0_linux_amd64.tar.gz: OK
+== 2. 制品里的 BUILD_INFO
+name=enroll-conflict
+version=1.0.0
+build_no=1
+run_id=39231899813
+commit=a845dd34214418516d01f77fbd7796498a7866da
+go=go1.26.9
+== 3. 提交 a845dd34214418516d01f77fbd7796498a7866da
+作者: Mingyang Cui <159035665+AllenTwillight05@users.noreply.github.com>
+时间: 2026-10-18T14:55:24+08:00
+标题: ci: add release workflow (#3)
+主干: 该提交在 origin/main 的历史上
+指向它的 tag: v1.0.0
+版本号: 1.0.0    构建号: 1
+提交页面（含关联的 PR）: https://github.com/S1mpleWind/sbSE-lab1/commit/a845dd34214418516d01f77fbd7796498a7866da
+构建它的运行: https://github.com/S1mpleWind/sbSE-lab1/actions/runs/39231899813
