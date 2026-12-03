@@ -1,0 +1,7 @@
+{
+  "binary_sha256": "d2cf1393664d3a04203f7c9b146fd3995ef0054efaa84042a999d34e73a8c60f",
+  "archive_sha256": "ee9b2c1f2861f18ec871900d249e908bf8afd4972e2a7c09c95fd15888261b81",
+  "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=7\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+  "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af+dirty\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=true\n",
+  "git_status": " M Makefile\n"
+}

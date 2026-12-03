@@ -1,0 +1,23 @@
+$ bash -c date -Iseconds; hostname; uname -a; cat /etc/os-release; go version; git --version; make --version | head -1; tar --version | head -1; gzip --version | head -1
+2026-12-02T23:11:20+08:00
+master-server1
+Linux master-server1 5.15.0-186-generic #196-Ubuntu SMP Sat Jun 20 16:09:34 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+go version go1.26.0 linux/amd64
+git version 2.34.1
+GNU Make 4.3
+tar (GNU tar) 1.34
+gzip 1.10
+
+exit=0

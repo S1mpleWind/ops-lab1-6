@@ -1,0 +1,24 @@
+[
+  {
+    "expected_version": "1.0.1",
+    "binary": "/home/sbse/backup/lab1-d-evidence/enroll-conflict_1.0.1_linux_amd64/enroll-conflict",
+    "url": "http://127.0.0.1:18761/version",
+    "response": {
+      "version": "1.0.1",
+      "commit": "52c647c0cef046d70c144a6d0c63e81461daddb7",
+      "build_no": "3",
+      "go": "go1.26.9"
+    }
+  },
+  {
+    "expected_version": "1.0.0",
+    "binary": "/home/sbse/backup/lab1-d-evidence/enroll-conflict_1.0.0_linux_amd64/enroll-conflict",
+    "url": "http://127.0.0.1:18761/version",
+    "response": {
+      "version": "1.0.0",
+      "commit": "a845dd34214418516d01f77fbd7796498a7866da",
+      "build_no": "1",
+      "go": "go1.26.9"
+    }
+  }
+]

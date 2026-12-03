@@ -1,6 +1,6 @@
 # 实验 1 记录：第 6 组
 
-本组使用统一示例 `enroll-conflict`，完成合并门禁、发布门禁、双版本追溯与回退，并据实记录数据和分析。GitHub 时间统一换算为北京时间（UTC+8）；提交、审批、PushEvent 和作业的秒级时间使用 GitHub API 与页面、日志交叉核对。任务 0 的完整前后对照和问题 3 的本地构建于 2026-10-21 补测，与初次实验分别注明。main 已受保护，最终报告已通过 [PR #9](https://github.com/S1mpleWind/ops-lab1-6/pull/9) 于 2026-10-24 19:38:15（UTC+8）合入；O1 线上验收记录通过 [PR #11](https://github.com/S1mpleWind/ops-lab1-6/pull/11) 于 2026-10-25 00:40:58（UTC+8）合入。本次核对已同步上述状态和贡献记录。
+本组使用统一示例 `enroll-conflict`，完成合并门禁、发布门禁、双版本追溯与回退，并据实记录数据和分析。GitHub 时间统一换算为北京时间（UTC+8）；提交、审批、PushEvent 和作业的秒级时间使用 GitHub API 与页面、日志交叉核对。任务 0、问题 3、双版本追溯及运行回退于 2026-12-02 在同一台华为云 Linux 主机补测；2026-10-21 的 WSL 记录另存作历史对照。main 已受保护，最终报告已通过 [PR #9](https://github.com/S1mpleWind/ops-lab1-6/pull/9) 于 2026-10-24 19:38:15（UTC+8）合入；O1 线上验收记录通过 [PR #11](https://github.com/S1mpleWind/ops-lab1-6/pull/11) 于 2026-10-25 00:40:58（UTC+8）合入。本次核对已同步上述状态和贡献记录。
 
 
 报告与指导书填写项对应如下（各节保留实测值、数据出处和适用条件）：
@@ -24,24 +24,25 @@
 | 仓库地址 | <https://github.com/S1mpleWind/ops-lab1-6> |
 | 代码载体 | 统一示例 `enroll-conflict`，Go，功能为教学班上课时段冲突检测 |
 | runner 与语言版本 | GitHub Actions：`ubuntu-24.04`（x64），Go `1.26.9`；第二轮本地验证：macOS、`darwin/arm64`、Go `1.26.9`；本地构建补测：WSL2 Ubuntu 24.04、Linux `6.6.87.2-microsoft-standard-WSL2`、`linux/amd64`、Go `1.26.9` |
+| 本次同机补测 | 华为云 master-server1；Ubuntu 22.04.5 LTS；linux/amd64；Go 1.26.0，完整版本见 `docs/evidence/cloud-recheck-20261202/host.txt` |
 | 合并方式 | squash；仓库仅启用 squash 合并，合并后自动删除分支，PR #1～#5 的 main 历史与此一致 |
 
-环境说明：指导书约定在同一台组内 Linux 主机完成本地构建、追溯和运行。当前构建补测在 WSL2 完成，第 4 节追溯与运行在华为云 Linux 主机完成，二者为不同主机；尚无在同一台答辩服务器完成 Task 0 和问题 3 的补测记录。本报告保留各自的实际环境与输出，不将其表述为同机完成。该差异属于现场验收时需要说明的事项，是否影响评分由教师判断。
+环境说明：2026-12-02，我们在华为云 `master-server1`（Ubuntu 22.04.5 LTS、Linux 5.15.0-186-generic、linux/amd64）上完成 Task 0、问题 3、两个正式 Release 的追溯、运行与回退复核，满足指导书的同机操作要求。构建使用 Go 1.26.0、GNU make 4.3、GNU tar 1.34、gzip 1.10；发布附件仍为原始 Go 1.26.9 构建，本次不重建或替换 Release。原 WSL 环境及哈希保存在 `docs/evidence/cloud-recheck-20261202/LAB1-before-cloud-recheck.md`，不与本次数据混用。
 
 ## 2. 任务 0：本地基线
 
-任务 0 初次实验中，修改后执行 `make package VERSION=1.0.0 BUILD_NO=1` 的结果为：`BUILD_INFO 没有变化`，二进制 sha256 为 `4abc817eb94bec30525e33e87e60dfee242dc55aaad78234e085d1fad55668c9`，`vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1`、`vcs.time=2026-10-12T16:26:07Z`、`vcs.modified=true`。初次实验未完整留存首次二进制哈希、BUILD_INFO 内容和实际 Go 版本，完整前后对照由下方补测给出。
+2026-12-02，我们在华为云主机独立克隆课程模板，固定提交 `7b63b41c13f061439997b0e6e4eaa2af922a7aa1`，先运行 `make package VERSION=1.0.0 BUILD_NO=1`，再只向 `conflict.go` 追加一行注释、不提交，用同一命令重新打包。该模板提交不能用于追溯小组仓库的 Release。
 
-下表和两个代码块保留 2026-10-21 19:45（UTC+8）的完整补测：在独立临时克隆中使用同一[课程模板提交](https://github.com/zilinglius/operations-2026-lab1-sample/commit/7b63b41c13f061439997b0e6e4eaa2af922a7aa1)，执行 `make package VERSION=1.0.0 BUILD_NO=1`；然后在 `conflict.go` 追加一行注释、不提交，用相同命令再次打包。两次实验中 BUILD_INFO 不变、工作区变脏的观察一致；初次实验与补测的哈希分别记录，不混作一对。该模板的提交号不能用于追溯本组仓库的 Release。
-
-| 问题 | 观察结果 |
+| 指导书填写项 | 本次同机实测 |
 |---|---|
-| 第一次 `make package` 得到的 BUILD_INFO（粘贴） | 见下方原文；第二次与第一次逐字相同 |
-| 修改一行、不提交，再次打包：BUILD_INFO 是否变化？二进制文件的 sha256 是否变化？ | BUILD_INFO 不变；二进制 sha256 改变。第一次：`f23447d406c42af7dd35e23c2d1b2f15484cfb709cc9b4bb1262643694b8528e`；第二次：`27b19a2488c82311263d3dfdf164727fc910062cfa83b3e739848816ef61ff66` |
-| 两次 `go version -m` 输出中的 vcs 行有何不同？ | `vcs`、`vcs.revision`、`vcs.time` 均相同，`vcs.modified` 从 `false` 变为 `true`，原始行见下方 |
-| 仅凭 BUILD_INFO，能否回答该包是什么、在哪台机器上、何时、用哪份代码构建？哪一项信息会出错？ | 能读出名称、版本、构建号、Go 版本和声称使用的提交；没有机器与构建时间字段，`run_id=local` 也不能指向流水线。未提交修改后的包仍声称来自同一个 commit，仅凭该值把它等同于该提交的干净源码就会出错；`vcs.time` 是提交时间，不是构建时间 |
+| 第一次 BUILD_INFO | 完整内容见下方，两次相同 |
+| 未提交修改后 BUILD_INFO 是否变化 | 不变 |
+| 第一次二进制 sha256 | `1cc21d8d4dd289be256a8f366062096e20b1273c6ce91f05723a60fd228ef161` |
+| 第二次二进制 sha256 | `aa4bf7e7718dd44d639aaeb61b16cc62a7386e099478cc8af9a07673d520fc46` |
+| vcs 行的区别 | revision、time 和 vcs 类型相同，vcs.modified 从 false 变为 true；原始输出见下方 |
+| 仅凭 BUILD_INFO 能回答什么 | 可读名称、版本、构建号、Go版本及声称的commit；没有构建机器与构建时间，run_id=local也无法定位流水线。未提交修改后仍声称相同commit，不能据此当作该提交的干净源码；vcs.time是提交时间。 |
 
-第一次 BUILD_INFO（2026-10-21 补测）：
+第一次 BUILD_INFO：
 
 ```text
 name=enroll-conflict
@@ -49,25 +50,25 @@ version=1.0.0
 build_no=1
 run_id=local
 commit=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
-go=go1.26.9
+go=go1.26.0
 ```
 
-两次 `go version -m` 的 vcs 行（2026-10-21 补测）：
+两次 `go version -m` 中的 VCS 行：
 
 ```text
-# 第一次，工作区干净
-build vcs=git
-build vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
-build vcs.time=2026-10-12T16:26:07Z
-build vcs.modified=false
-# 第二次，仅追加注释、未提交
-build vcs=git
-build vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
-build vcs.time=2026-10-12T16:26:07Z
-build vcs.modified=true
+# 第一次，干净工作区
+build	vcs=git
+build	vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
+build	vcs.time=2026-10-12T16:26:07Z
+build	vcs.modified=false
+# 第二次，只有未提交注释
+build	vcs=git
+build	vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
+build	vcs.time=2026-10-12T16:26:07Z
+build	vcs.modified=true
 ```
 
-注：上面仅将 `go version -m` 输出的制表符规范为空格；此外模块版本从 `v0.0.0-20261012162607-7b63b41c13f0` 变为带 `+dirty` 的版本。即使只改注释，Go 嵌入的 VCS 元数据也会改变二进制。补测后已在临时克隆中执行 `git checkout -- conflict.go` 恢复。
+即使只修改注释，Go嵌入的VCS状态也能改变二进制。我们恢复了实验修改，`git status --porcelain` 输出为空。完整命令、BUILD_INFO、二进制与归档哈希见 `docs/evidence/cloud-recheck-20261202/task0-clean.log`、`docs/evidence/cloud-recheck-20261202/task0-dirty.log` 和 `docs/evidence/cloud-recheck-20261202/results.json`。
 
 ## 3. 证据
 
@@ -206,6 +207,8 @@ bash scripts/trace.sh ../enroll-conflict_1.0.0_linux_amd64.tar.gz . origin/main
 bash scripts/trace.sh ../enroll-conflict_1.0.1_linux_amd64.tar.gz . origin/main
 ```
 
+2026-12-02 同机复核：我们再次对两个原始 Release 附件运行 `trace.sh`，校验及主干归属检查均通过；随后在本机回环地址 `127.0.0.1:18761` 依次运行 v1.0.1、停止后运行 v1.0.0，`/version` 分别返回 `1.0.1 / 52c647c… / build_no=3` 和 `1.0.0 / a845dd3… / build_no=1`。本次使用同一主机完成构建、追溯和运行回退，两个临时服务均已停止。完整输出见 `docs/evidence/cloud-recheck-20261202/trace-v1.0.0.txt`、`docs/evidence/cloud-recheck-20261202/trace-v1.0.1.txt` 和 `docs/evidence/cloud-recheck-20261202/runtime-and-rollback.json`。
+
 ## 5. 数据
 
 以下时间均为北京时间（UTC+8）。PR 创建与合入时间来自 PR 页面/API；提交时间取提交的 committer 时间；实际推送时间取 GitHub 仓库事件中的 PushEvent，避免把本地提交时间当作服务器收到推送的时间。运行结束按该次运行完成时的 `updated_at` 记录，作业 `completed_at` 偶尔早 1 秒；下表始终使用同一口径。
@@ -302,7 +305,7 @@ PR 日志中的两个 SHA 不相同：默认 `pull_request` 检查运行在 GitH
 
 **问题 3：可重复构建。**
 
-所用数据：2026-10-21 19:45（UTC+8）起在独立临时克隆上补测；源码固定为本组 main 提交 `989ebe3e77af41d810261a71ec4df0877ffc28e7`，Go `1.26.9`、`CGO_ENABLED=0`、`GOOS=linux`、`GOARCH=amd64`，使用同一 GNU tar/gzip 与 Git 元数据。①②固定参数如下；③仅把 `BUILD_NO` 从 `7` 改为 `8`，④⑤恢复 `7` 并仅临时去掉 tar 参数中的 `--mtime=@0`，⑤距④至少 3 秒。补测版本号是实验参数，未创建新 tag 或 Release。
+所用数据：2026-12-02 在与Task 0、追溯及运行回退相同的华为云主机上，以独立克隆补测；源码固定为本组 main 提交 `989ebe3e77af41d810261a71ec4df0877ffc28e7`，Go `1.26.0`、`CGO_ENABLED=0`、`GOOS=linux`、`GOARCH=amd64`，使用同一 GNU tar/gzip 与 Git 元数据。①②固定参数如下；③仅把 `BUILD_NO` 从 `7` 改为 `8`，④⑤恢复 `7` 并仅临时去掉 tar 参数中的 `--mtime=@0`，⑤距④至少 3 秒。补测版本号是实验参数，未创建新 tag 或 Release。
 
 ```bash
 make package VERSION=1.0.0 BUILD_NO=7 RUN_ID=12345 COMMIT=989ebe3e77af41d810261a71ec4df0877ffc28e7
@@ -315,12 +318,14 @@ git status --porcelain     # 实际输出为空
 
 | 构建 | 条件 | 二进制 sha256 | tar.gz sha256 |
 |---|---|---|---|
-| ① | 固定 VERSION=1.0.0、BUILD_NO=7、RUN_ID=12345、COMMIT=989ebe3… | `2588969890508b61588b5c0b184c8ca219bda7f8db578ef9a17f4601fc9c3005` | `9978be711435a9cd396fff889d5f961688f4622aee6b1f2be64a684a1e9434b8` |
-| ② | 与①完全相同，再构建一次 | `2588969890508b61588b5c0b184c8ca219bda7f8db578ef9a17f4601fc9c3005` | `9978be711435a9cd396fff889d5f961688f4622aee6b1f2be64a684a1e9434b8` |
-| ③ | 仅 BUILD_NO 改为 8 | `66b98542e6f572cf427ae4a2cb81eea51b2b8b4779c9b288b4a6f3ae1d2fcd73` | `adb9add7fcc608489966943cafb03297571c03d08ad7ce8552592c6bfbd38318` |
-| ④ | 去掉 --mtime=@0，其余同①；Makefile 未提交 | `09949734de3f3f303366fafafcc3a50c99649a8a202a30bb106fbcf51d531322` | `c0536fdb1eab848588248afd238cc44b11ab5de98ad31c3dd7fdcd678e124149` |
-| ⑤ | 同④，至少间隔 3 秒 | `09949734de3f3f303366fafafcc3a50c99649a8a202a30bb106fbcf51d531322` | `a6d951ab5561db08a4e1d44bb2042658476415cb8bd83ce0337f358a0fbdb449` |
+| ① | 固定 VERSION=1.0.0、BUILD_NO=7、RUN_ID=12345、COMMIT=989ebe3… | `d14afdbf92430c44f417e76700682e7a1635c6a6288e072c0693dd13b844c69a` | `34080ac576fb4aa4f79c1ac6c19eeef9a96afd5916a1670c5f6e2123fff3be95` |
+| ② | 与①完全相同，再构建一次 | `d14afdbf92430c44f417e76700682e7a1635c6a6288e072c0693dd13b844c69a` | `34080ac576fb4aa4f79c1ac6c19eeef9a96afd5916a1670c5f6e2123fff3be95` |
+| ③ | 仅 BUILD_NO 改为 8 | `0f91c4329643117aecefe75c8f73b4338fe20d2da004031ed512b4163c6cc965` | `d72f5762028338862391c0783b20daaee7495bba9cbcb1a6deaee5d065630ffb` |
+| ④ | 去掉 --mtime=@0，其余同①；Makefile 未提交 | `d2cf1393664d3a04203f7c9b146fd3995ef0054efaa84042a999d34e73a8c60f` | `ee9b2c1f2861f18ec871900d249e908bf8afd4972e2a7c09c95fd15888261b81` |
+| ⑤ | 同④，至少间隔 3 秒 | `d2cf1393664d3a04203f7c9b146fd3995ef0054efaa84042a999d34e73a8c60f` | `2af9f01818eaf03323babfe2c42b27dea3d2fec8ee72e577a4cc22d569b5b13a` |
 | Actions | main ci #14 的尝试 1 → 尝试 2 | `1694a045b308303b563494672b16d66284a356fd91a83e741fc35271942049e3` → `1694a045b308303b563494672b16d66284a356fd91a83e741fc35271942049e3` | `658ce54c50855c9cca864a338ee1fe6dd31483c86b8ef4b0a7de493aa88b723d` → `658ce54c50855c9cca864a338ee1fe6dd31483c86b8ef4b0a7de493aa88b723d` |
+
+本次五次构建的原始命令、Go VCS信息及哈希见 `docs/evidence/cloud-recheck-20261202/results.json` 和同目录 `build1.log` 至 `build5.log`。固定参数的①②哈希一致，③修改构建号后两种哈希都改变，④⑤二进制相同而归档不同；两处工作区最终均恢复干净。旧WSL哈希单独归档，不要求跨工具链字节相同。
 
 Actions 对照来自 [ci #14 尝试 1](https://github.com/S1mpleWind/ops-lab1-6/actions/runs/39532499316/attempts/1)（2026-10-21 10:20:50～10:21:08）和 [Re-run all jobs 尝试 2](https://github.com/S1mpleWind/ops-lab1-6/actions/runs/39532499316/attempts/2)（19:34:48～19:35:32）。两次都为 `VERSION=0.0.0-main`、`BUILD_NO=14`、`RUN_ID=39532499316`、`COMMIT=989ebe3e77af41d810261a71ec4df0877ffc28e7`；`run_attempt` 从 1 变为 2，但未写入制品，因此这两次输入不随尝试号变化。这里记录的是日志中 `dist/.../enroll-conflict` 与 `dist/*.tar.gz` 的哈希，不是 upload-artifact 外层 ZIP 的摘要。
 

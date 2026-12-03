@@ -1,0 +1,19 @@
+$ git clone /tmp/lab1-recheck-source.bundle /home/sbse/lab1-cloud-recheck-20261202-231120/project
+Cloning into '/home/sbse/lab1-cloud-recheck-20261202-231120/project'...
+
+exit=0
+$ git remote set-url origin https://github.com/S1mpleWind/ops-lab1-6.git
+
+exit=0
+$ git clone https://github.com/zilinglius/operations-2026-lab1-sample.git /home/sbse/lab1-cloud-recheck-20261202-231120/template
+Cloning into '/home/sbse/lab1-cloud-recheck-20261202-231120/template'...
+
+exit=0
+$ git checkout --detach 7b63b41c13f061439997b0e6e4eaa2af922a7aa1
+HEAD is now at 7b63b41 实验 1 统一示例 enroll-conflict
+
+exit=0
+$ git checkout --detach 989ebe3e77af41d810261a71ec4df0877ffc28e7
+HEAD is now at 989ebe3 docs: complete dual-release traceability and rollback evidence (#5)
+
+exit=0

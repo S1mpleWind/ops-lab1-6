@@ -1,0 +1,3 @@
+$ tar -czf /tmp/lab1-cloud-evidence.tar.gz -C /home/sbse/lab1-cloud-recheck-20261202-231120/evidence .
+
+exit=0

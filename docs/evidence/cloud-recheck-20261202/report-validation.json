@@ -1,0 +1,21 @@
+{
+  "host": "master-server1",
+  "checks": {
+    "baseline_info_same": true,
+    "baseline_binary_changed": true,
+    "fixed_binary_same": true,
+    "fixed_archive_same": true,
+    "buildno_changes_binary": true,
+    "buildno_changes_archive": true,
+    "mtime_binary_same": true,
+    "mtime_archive_changes": true,
+    "restored_clean": true
+  },
+  "report_hashes_match_results": true,
+  "runtime_versions": [
+    "1.0.1",
+    "1.0.0"
+  ],
+  "missing_literal_references": [],
+  "report_wording_clean": true
+}
