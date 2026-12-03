@@ -1,0 +1,6 @@
+name=enroll-conflict
+version=1.0.0
+build_no=7
+run_id=12345
+commit=989ebe3e77af41d810261a71ec4df0877ffc28e7
+go=go1.26.0

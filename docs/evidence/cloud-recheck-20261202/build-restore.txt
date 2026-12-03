@@ -1,0 +1,6 @@
+$ git restore Makefile
+
+exit=0
+$ git status --porcelain
+
+exit=0

@@ -1,0 +1,66 @@
+{
+  "host": "master-server1",
+  "started_at": "2026-12-02T23:11:21.540234+08:00",
+  "task0_clean": {
+    "binary_sha256": "1cc21d8d4dd289be256a8f366062096e20b1273c6ce91f05723a60fd228ef161",
+    "archive_sha256": "2ca1539ef89ae2501983ceda8293a94dff5570718e558bc1cd1c79c11acfbf32",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=1\nrun_id=local\ncommit=7b63b41c13f061439997b0e6e4eaa2af922a7aa1\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/template/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv0.0.0-20261012162607-7b63b41c13f0\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1\n\tbuild\tvcs.time=2026-10-12T16:26:07Z\n\tbuild\tvcs.modified=false\n",
+    "git_status": ""
+  },
+  "task0_dirty": {
+    "binary_sha256": "aa4bf7e7718dd44d639aaeb61b16cc62a7386e099478cc8af9a07673d520fc46",
+    "archive_sha256": "84b2b2f14760f8ff53028bee3681e4385db508ce6966afac69ff1ddc200c3ad7",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=1\nrun_id=local\ncommit=7b63b41c13f061439997b0e6e4eaa2af922a7aa1\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/template/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv0.0.0-20261012162607-7b63b41c13f0+dirty\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1\n\tbuild\tvcs.time=2026-10-12T16:26:07Z\n\tbuild\tvcs.modified=true\n",
+    "git_status": " M conflict.go\n"
+  },
+  "task0_restored_status": "",
+  "build1": {
+    "binary_sha256": "d14afdbf92430c44f417e76700682e7a1635c6a6288e072c0693dd13b844c69a",
+    "archive_sha256": "34080ac576fb4aa4f79c1ac6c19eeef9a96afd5916a1670c5f6e2123fff3be95",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=7\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=false\n",
+    "git_status": ""
+  },
+  "build2": {
+    "binary_sha256": "d14afdbf92430c44f417e76700682e7a1635c6a6288e072c0693dd13b844c69a",
+    "archive_sha256": "34080ac576fb4aa4f79c1ac6c19eeef9a96afd5916a1670c5f6e2123fff3be95",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=7\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=false\n",
+    "git_status": ""
+  },
+  "build3": {
+    "binary_sha256": "0f91c4329643117aecefe75c8f73b4338fe20d2da004031ed512b4163c6cc965",
+    "archive_sha256": "d72f5762028338862391c0783b20daaee7495bba9cbcb1a6deaee5d065630ffb",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=8\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=false\n",
+    "git_status": ""
+  },
+  "build4": {
+    "binary_sha256": "d2cf1393664d3a04203f7c9b146fd3995ef0054efaa84042a999d34e73a8c60f",
+    "archive_sha256": "ee9b2c1f2861f18ec871900d249e908bf8afd4972e2a7c09c95fd15888261b81",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=7\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af+dirty\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=true\n",
+    "git_status": " M Makefile\n"
+  },
+  "build5": {
+    "binary_sha256": "d2cf1393664d3a04203f7c9b146fd3995ef0054efaa84042a999d34e73a8c60f",
+    "archive_sha256": "2af9f01818eaf03323babfe2c42b27dea3d2fec8ee72e577a4cc22d569b5b13a",
+    "BUILD_INFO": "name=enroll-conflict\nversion=1.0.0\nbuild_no=7\nrun_id=12345\ncommit=989ebe3e77af41d810261a71ec4df0877ffc28e7\ngo=go1.26.0\n",
+    "go_version_m": "/home/sbse/lab1-cloud-recheck-20261202-231120/project/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0\n\tpath\tenroll-conflict\n\tmod\tenroll-conflict\tv1.0.2-0.20261021022046-989ebe3e77af+dirty\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=989ebe3e77af41d810261a71ec4df0877ffc28e7\n\tbuild\tvcs.time=2026-10-21T02:20:46Z\n\tbuild\tvcs.modified=true\n",
+    "git_status": " M Makefile\n"
+  },
+  "build_restored_status": "",
+  "checks": {
+    "baseline_info_same": true,
+    "baseline_binary_changed": true,
+    "fixed_binary_same": true,
+    "fixed_archive_same": true,
+    "buildno_changes_binary": true,
+    "buildno_changes_archive": true,
+    "mtime_binary_same": true,
+    "mtime_archive_changes": true,
+    "restored_clean": true
+  }
+}

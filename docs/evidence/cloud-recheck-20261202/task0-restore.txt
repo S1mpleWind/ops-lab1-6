@@ -1,0 +1,6 @@
+$ git restore conflict.go
+
+exit=0
+$ git status --porcelain
+
+exit=0

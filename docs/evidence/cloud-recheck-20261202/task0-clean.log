@@ -1,0 +1,29 @@
+$ make package VERSION=1.0.0 BUILD_NO=1
+mkdir -p dist/enroll-conflict_1.0.0_linux_amd64
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-X main.version=1.0.0 -X main.commit=7b63b41c13f061439997b0e6e4eaa2af922a7aa1 -X main.buildNo=1" -o dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict .
+printf 'name=%s\nversion=%s\nbuild_no=%s\nrun_id=%s\ncommit=%s\ngo=%s\n' \
+	'enroll-conflict' '1.0.0' '1' 'local' '7b63b41c13f061439997b0e6e4eaa2af922a7aa1' "$(go env GOVERSION)" > dist/enroll-conflict_1.0.0_linux_amd64/BUILD_INFO
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -C dist -cf - enroll-conflict_1.0.0_linux_amd64 | gzip -n > dist/enroll-conflict_1.0.0_linux_amd64.tar.gz
+cd dist && sha256sum enroll-conflict_1.0.0_linux_amd64.tar.gz > enroll-conflict_1.0.0_linux_amd64.tar.gz.sha256
+
+exit=0
+$ go version -m /home/sbse/lab1-cloud-recheck-20261202-231120/template/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict
+/home/sbse/lab1-cloud-recheck-20261202-231120/template/dist/enroll-conflict_1.0.0_linux_amd64/enroll-conflict: go1.26.0
+	path	enroll-conflict
+	mod	enroll-conflict	v0.0.0-20261012162607-7b63b41c13f0	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=7b63b41c13f061439997b0e6e4eaa2af922a7aa1
+	build	vcs.time=2026-10-12T16:26:07Z
+	build	vcs.modified=false
+
+exit=0
+$ git status --porcelain
+
+exit=0
